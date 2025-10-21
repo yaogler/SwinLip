@@ -1,4 +1,4 @@
-# Based on the code of learn-an-effective-lip-reading-model-without-pains, reproduct the code of SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer.
+# SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer
 ## Content
 
 - [Introduction](#Introduction)
@@ -180,5 +180,6 @@ If you find this code useful in your research, please consider to cite the follo
 The MIT License
 
 ## Modification
+Based on the code of learn-an-effective-lip-reading-model-without-pains, reproduct the code of SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer.
 
 
