@@ -1,0 +1,9 @@
+python main_visual.py  --gpus='0'  --lr=1e-4  --batch_size=16  --num_workers=4  --max_epoch=120  --test=False  --save_prefix='checkpoints/lrw1000-my-training/'  --n_class=1000  --dataset='lrw1000'  --border=True  --mixup=True  --label_smooth=True  --se=True  --visual_backbone='resnet18' --num_classes=50
+
+python main_visual.py  --gpus='0'  --lr=0.0003  --batch_size=16  --num_workers=4  --max_epoch=50  --test=False  --save_prefix='checkpoints/lrw1000-swinlip/'  --n_class=1000  --dataset='lrw1000'  --border=True  --mixup=False  --label_smooth=False  --se=False  --visual_backbone='swinlip'  --num_classes=50
+
+# 分析 SwinLip 模型
+python analyze_model.py  --gpus=0  --n_class=50  --visual_backbone=swinlip  --border=True  --save_results=swinlip_analysis.json
+
+# 分析 ResNet18 模型（对比）
+python analyze_model.py  --gpus=0  --n_class=50  --visual_backbone=resnet18  --border=True  --se=False  --save_results=resnet_analysis.json
