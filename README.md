@@ -1,41 +1,4 @@
 # SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer
-## Content
-
-- [Introduction](#Introduction)
-- [Benchmark](#Benchmark)
-- [Dataset Preparation](#Dataset-Preparation)
-- [Pretrain Weights](#Pretrain-Weights)
-- [How to test](#How-to-test)
-- [How to train](#How-to-train)
-- [Dependencies](#Dependencies)
-- [Citation](#Citation)
-- [License](#License)
-
-
-## Introduction
-
-This is the repository of [An Efficient Software for Building Lip Reading Models Without Pains](https://vipl.ict.ac.cn/research/speech/hylw/202205/W020220524805772198802.pdf). In this repository, we provide a deep lip reading pipeline as well as pre-trained models and training settings. We evaluate our pipeline on [LRW Dataset](http://www.robots.ox.ac.uk/~vgg/data/lip_reading/lrw1.html) and [CAS-VSR-W1k Dataset](https://vipl.ict.ac.cn/resources/databases/201810/t20181017_32714.html). We obtain **88.4%** and **56.0%** on LRW and CAS-VSR-W1k, respectively. The results are comparable and even surpass current state-of-the-art results. **In particular, we reach the current state-of-the-art result (56.0%) on the CAS-VSR-W1k Dataset.**
-
-## Benchmark
-
-| Year |      Method          |   LRW  |     CAS-VSR-W1k    |
-|:----:|:--------------------:|:------:|:---------------:|
-|2017|[Chung et al.](https://www.robots.ox.ac.uk/~vgg/publications/2017/Chung17a/chung17a.pdf)   | 61.1%  | 25.7% |
-|2017|[Stafylakis et al.](https://arxiv.org/abs/1703.04105)   |83.5% | 38.2% |
-|2018|[Stafylakis et al.](https://arxiv.org/abs/1811.01194)   |**88.8%** | - |
-|2019|[Yang et at.](https://arxiv.org/abs/1810.06990) | - | 38.19% |
-|2019|[Wang et al.](https://bmvc2019.org/wp-content/uploads/papers/1211-paper.pdf)   |83.3% | 36.9% |
-|2019|[Weng et al.](https://arxiv.org/abs/1905.02540)   |84.1% | - |
-|2020|[Luo et al.](https://arxiv.org/abs/2003.03983)   | 83.5% | 38.7% |
-|2020|[Zhao et al.](https://arxiv.org/abs/2003.06439)   |84.4% | 38.7% |
-|2020|[Zhang et al.](https://arxiv.org/abs/2003.03206)   |85.0% | 45.2% |
-|2020|[Martinez et al.](https://arxiv.org/abs/2001.08702)   |85.3% | 41.4% |
-|2020|[Ma et al.](https://arxiv.org/abs/2007.06504)   |87.7% |43.2%|
-|**2020**|    **ResNet18 + BiGRU (Baseline + Cosine LR)**  |   85.0%   |     47.1%    |
-|**2020**|    **ResNet18 + BiGRU (Baseline with word boundary + Cosine LR)**  |   87.5%   |     55.0%    |
-|**2020**|    **Our Method**  |   86.2%   |     48.3%    |
-|**2020**|    **Our Method (with word boundary)**  |  88.4%    |     **56.0%**    |
-
 
 ## Dataset Preparation
 
@@ -57,7 +20,7 @@ The mouth videos, labels, and word boundary information will be saved in the `.p
 
 ## Pretrain Weights
 
-We provide pretrained weight on LRW/CAS-VSR-W1k dataset for evaluation. For smaller datasets, the pretrained weights can be provide a good start point for feature extraction, finetuning, and so on.
+learn-an-effective-lip-reading-model-without-pains provide pretrained weight on LRW/CAS-VSR-W1k dataset for evaluation. For smaller datasets, the pretrained weights can be provide a good start point for feature extraction, finetuning, and so on.
 
 Link of pretrained weights: [Baidu Yun](https://pan.baidu.com/s/1FuOKEX_ZI7QgobQmZdmq8A) (code: ivgl)
 
@@ -67,65 +30,48 @@ If you can not access to provided links, please email dalu.feng@vipl.ict.ac.cn o
 
 To test our provided weights, you should download the weights and place them in the root of this repository. 
 
-For example, to test the baseline on the LRW Dataset: 
+For example, to test the baseline on the LRW-1000 Dataset: 
 
 ```
-python main_visual.py \
-    --gpus='0'  \
-    --lr=0.0 \
-    --batch_size=128 \
-    --num_workers=8 \
-    --max_epoch=120 \
-    --test=True \
-    --save_prefix='checkpoints/lrw-baseline/' \
-    --n_class=500 \
-    --dataset='lrw' \
-    --border=False \
-    --mixup=False \
-    --label_smooth=False \
-    --se=False \
-    --weights='checkpoints/lrw-cosine-lr-acc-0.85080.pt'
-```
-
-To test our model on the CAS-VSR-W1k Dataset: 
-
-```
-python main_visual.py \
-    --gpus='0'  \
-    --lr=0.0 \
-    --batch_size=128 \
-    --num_workers=8 \
-    --max_epoch=120 \
-    --test=True \
-    --save_prefix='checkpoints/lrw-1000-final/' \
-    --n_class=1000 \
-    --dataset='lrw1000' \
-    --border=True \
-    --mixup=False \
-    --label_smooth=False \
-    --se=True \
-    --weights='checkpoints/lrw1000-border-se-mixup-label-smooth-cosine-lr-wd-1e-4-acc-0.56023.pt'
+python main_visual.py
+      --gpus='0'
+      --lr=0.0003
+      --batch_size=16
+      --num_workers=4
+      --max_epoch=50
+      --test=True
+      --save_prefix='checkpoints/lrw1000-swinlip/'
+      --n_class=1000
+      --dataset='lrw1000'
+      --border=True
+      --mixup=False
+      --label_smooth=False
+      --se=False
+      --visual_backbone='swinlip'
+      --num_classes=50
 ```
 
 ## How to train
 
-For example, to train lrw baseline:
+For example, to train lrw-1000 baseline:
 
 ```
-python main_visual.py \
-    --gpus='0,1,2,3'  \
-    --lr=3e-4 \
-    --batch_size=400 \
-    --num_workers=8 \
-    --max_epoch=120 \
-    --test=False \
-    --save_prefix='checkpoints/lrw-baseline/' \
-    --n_class=500 \
-    --dataset='lrw' \
-    --border=False \
-    --mixup=False \
-    --label_smooth=False \
-    --se=False  
+python main_visual.py
+      --gpus='0'
+      --lr=0.0003
+      --batch_size=16
+      --num_workers=4
+      --max_epoch=50
+      --test=False
+      --save_prefix='checkpoints/lrw1000-swinlip/'
+      --n_class=1000
+      --dataset='lrw1000'
+      --border=True
+      --mixup=False
+      --label_smooth=False
+      --se=False
+      --visual_backbone='swinlip'
+      --num_classes=50 
 ```
 
 Optional arguments:
@@ -144,6 +90,8 @@ Optional arguments:
 - `mixup`: use mixup in training
 - `label_smooth`: use label_smooth in training
 - `se`: use se module in ResNet-18
+- `visual_backone`:choose your visual network
+- `num_classes`:if you use smaller dataset, you should set a smaller num_classes
 
 More training details and setting can be found in [our paper](https://arxiv.org/abs/2011.07557). We plan to include more pretrained models in the future.
 
@@ -153,33 +101,9 @@ More training details and setting can be found in [our paper](https://arxiv.org/
 - opencv-python
 - TurboJPEG and [PyTurboJPEG](https://github.com/lilohuang/PyTurboJPEG)
 
-## Citation
-
-If you find this code useful in your research, please consider to cite the following papers:
-
-```
-@inproceedings{feng2021efficient,
-  title={An Efficient Software for Building LIP Reading Models Without Pains},
-  author={Feng, Dalu and Yang, Shuang and Shan, Shiguang},
-  booktitle={2021 IEEE International Conference on Multimedia \& Expo Workshops (ICMEW)},
-  pages={1--2},
-  year={2021},
-  organization={IEEE}
-}
-@article{feng2020learn,
-  author       = "Feng, Dalu and Yang, Shuang and Shan, Shiguang and Chen, Xilin",
-  title        = "Learn an Effective Lip Reading Model without Pains",
-  journal      = "arXiv preprint arXiv:2011.07557",
-  year         = "2020",
-}
-```
-
-
-## License
-
-The MIT License
 
 ## Modification
 Based on the code of learn-an-effective-lip-reading-model-without-pains, reproduct the code of SwinLip: An Efficient Visual Speech Encoder for Lip Reading Using Swin Transformer.
+
 
 
